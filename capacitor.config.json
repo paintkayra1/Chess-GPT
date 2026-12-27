@@ -1,0 +1,6 @@
+{
+  "appId": "com.paintkayra.chessgpt",
+  "appName": "Chess GPT",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
