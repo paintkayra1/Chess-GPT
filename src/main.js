@@ -65,7 +65,7 @@ $("#account-open").onclick=()=>document.querySelector('[data-page="account"]').c
 $("#rush-start").onclick=()=>{clearInterval(rushTimer);rushMode=true;rushLeft=180;rushScore=0;rushStreak=0;$("#rush-clock").textContent="03:00";$("#rush-score").textContent="0";$("#rush-streak").textContent="0";loadPuzzle();rushTimer=setInterval(()=>{rushLeft--;$("#rush-clock").textContent=String(Math.floor(rushLeft/60)).padStart(2,"0")+":"+String(rushLeft%60).padStart(2,"0");if(rushLeft<=0)finishRush();},1000);};
 async function refreshUser(u){user=u;if(!u){isMember=false;isAdmin=false;$("#auth-status").textContent="Giriş yapılmadı.";$("#auth-form").classList.remove("hidden");$("#logout").classList.add("hidden");$("#grant-box").classList.add("hidden");$("#member-box").textContent="Üyelik durumu: Ücretsiz";return;}
  $("#auth-status").textContent="Giriş yapıldı: "+u.email;$("#auth-form").classList.add("hidden");$("#logout").classList.remove("hidden");
- try{const token=await u.getIdTokenResult(true);isAdmin=token.claims.admin===true;const snap=await getDoc(doc(db,"memberships",u.uid));isMember=snap.exists()&&snap.data().active===true;}catch(e){$("#auth-note").textContent="Üyelik bilgisi alınamadı: "+e.message;}
+ try{const token=await u.getIdTokenResult(true);isAdmin=token.claims.admin===true;if(isAdmin){await httpsCallable(functions,"ensureAdminMembership")();}const snap=await getDoc(doc(db,"memberships",u.uid));isMember=snap.exists()&&snap.data().active===true;}catch(e){$("#auth-note").textContent="Üyelik bilgisi alınamadı: "+e.message;}
  $("#member-box").textContent="Üyelik durumu: "+(isMember?"Süresiz üye":"Ücretsiz")+(isAdmin?" · paintkayra yetkisi":"");$("#grant-box").classList.toggle("hidden",!isAdmin);
 }
 if(configured){
