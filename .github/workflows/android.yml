@@ -1,4 +1,5 @@
 name: Build Chess GPT Android APK
+# Rebuild after puzzle-mode update
 on:
   workflow_dispatch:
   push:
